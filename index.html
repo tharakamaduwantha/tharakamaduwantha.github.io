@@ -176,6 +176,20 @@
   /* Projects & education */
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+  .acad { margin-top: 20px; padding: 28px; }
+  .acad-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .acad-head .picon { margin: 0; }
+  .facts { margin-top: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .fact { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .fact b { display: block; font-size: 22px; font-weight: 700; }
+  .fact span { color: var(--muted); font-size: 13px; }
+  .acad h4 { margin-top: 24px; font-size: 15px; font-weight: 600; }
+  .mods { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .mod { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; transition: border-color .2s, transform .2s; }
+  .mod:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .grade { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--grad); color: #fff; }
+  .note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 720px) { .facts { grid-template-columns: 1fr 1fr; } .acad { padding: 22px; } }
   .pcard { padding: 26px; }
   .picon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--chip); margin-bottom: 16px; }
   .meta { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
@@ -499,6 +513,42 @@
           <h3>Certificate in Lean Green Belt</h3>
           <p>Apex Institute of Management Services (AIMS).</p>
         </div>
+      </div>
+      <div class="card acad reveal">
+        <div class="acad-head">
+          <div class="picon">📜</div>
+          <div>
+            <p class="meta">Academic highlights</p>
+            <h3 style="font-size:19px;font-weight:600">Degree results at a glance</h3>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact"><b class="grad-text">3.33</b><span>GPA · Second Class (Upper)</span></div>
+          <div class="fact"><b class="grad-text">121</b><span>credits completed</span></div>
+          <div class="fact"><b class="grad-text">4 yrs</b><span>full-time, English medium</span></div>
+          <div class="fact"><b class="grad-text">SLQF 6</b><span>Sri Lanka Qualifications Framework</span></div>
+        </div>
+        <h4>Modules most relevant to industrial engineering</h4>
+        <div class="mods">
+          <span class="mod">Industrial Training <span class="grade">A</span></span>
+          <span class="mod">Research Project <span class="grade">A-</span></span>
+          <span class="mod">Statistical Methodology <span class="grade">A+</span></span>
+          <span class="mod">Finance for Decision Making <span class="grade">A</span></span>
+          <span class="mod">Software Development <span class="grade">A</span></span>
+          <span class="mod">Sustainable Consumption &amp; Production <span class="grade">A</span></span>
+          <span class="mod">Introduction to Experimental Designing <span class="grade">A</span></span>
+        </div>
+        <h4>Top grades (A+)</h4>
+        <div class="mods">
+          <span class="mod">Physical Chemistry for Nanotechnology <span class="grade">A+</span></span>
+          <span class="mod">Nano-composites <span class="grade">A+</span></span>
+          <span class="mod">Mathematics for Nano Science Technology III <span class="grade">A+</span></span>
+          <span class="mod">Basic Quantum Mechanics <span class="grade">A+</span></span>
+          <span class="mod">Ceramic Science <span class="grade">A+</span></span>
+          <span class="mod">Advanced Polymer Science <span class="grade">A+</span></span>
+          <span class="mod">Metals and Alloys <span class="grade">A+</span></span>
+        </div>
+        <p class="note">Official transcript available on request.</p>
       </div>
     </div>
   </section>
