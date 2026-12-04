@@ -188,8 +188,19 @@
   .mod { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; transition: border-color .2s, transform .2s; }
   .mod:hover { border-color: var(--teal); transform: translateY(-2px); }
   .grade { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--grad); color: #fff; }
+  .gallery { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .gallery button { border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: var(--line); aspect-ratio: 4/3; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s var(--ease); }
+  .gallery button:hover img { transform: scale(1.08); }
+  .gallery figcaption { display: none; }
+  #lightbox { position: fixed; inset: 0; z-index: 70; background: rgba(5,8,18,.9); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
+  #lightbox.open { display: grid; }
+  #lightbox img { max-width: min(92vw, 900px); max-height: 78vh; border-radius: 14px; }
+  #lightbox p { color: #e2e8f0; text-align: center; margin-top: 12px; font-size: 15px; }
+  .proj + .proj { margin-top: 20px; }
+  .proj p.desc { color: var(--muted); margin-top: 12px; }
   .note { margin-top: 22px; font-size: 14px; color: var(--muted); }
-  @media (max-width: 720px) { .facts { grid-template-columns: 1fr 1fr; } .acad { padding: 22px; } }
+  @media (max-width: 720px) { .gallery { grid-template-columns: 1fr 1fr; } .facts { grid-template-columns: 1fr 1fr; } .acad { padding: 22px; } }
   .pcard { padding: 26px; }
   .picon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--chip); margin-bottom: 16px; }
   .meta { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
@@ -419,6 +430,24 @@
           </ul>
         </article>
 
+        <article class="card job reveal">
+          <div class="job-head">
+            <div>
+              <h3>Industrial Trainee – Research &amp; Environmental Services</h3>
+              <p class="where">National Engineering Research &amp; Development Centre (NERDC) · Ekala, Ja-Ela</p>
+            </div>
+            <span class="when">Jul 2021 – Dec 2021</span>
+          </div>
+          <ul>
+            <li>Completed a 24-week university industrial training placement, arranged through the National Apprentice and Industrial Training Authority (NAITA).</li>
+            <li>Extracted cellulose fibres from corn husk residues and tested their cellulose and moisture content.</li>
+            <li>Helped develop alternative roofing sheets and ceiling panels from agro-plant residues, including water impermeability testing.</li>
+            <li>Took field measurements at factories: noise, ambient and indoor air quality, stack emissions, lux levels and heat stress (WBGT).</li>
+            <li>Collected and tested wastewater samples (BOD, TSS, TDS, oil &amp; grease) in an ISO 17025 accredited laboratory.</li>
+            <li>Calibrated instruments, recorded field data in Excel and helped prepare client reports, while following site safety procedures.</li>
+          </ul>
+        </article>
+
       </div>
     </div>
   </section>
@@ -433,6 +462,7 @@
         <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Industrial engineering</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Planning &amp; systems</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Leadership</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Lab &amp; environment</button>
       </div>
       <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
         <span class="chip">🔍 Process flow analysis</span>
@@ -460,6 +490,16 @@
         <span class="chip">🔗 Cross-functional coordination</span>
         <span class="chip">✅ Workable solutions</span>
       </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <span class="chip">🧪 Materials testing</span>
+        <span class="chip">🔥 Thermal analysis (TGA)</span>
+        <span class="chip">🔬 Particle size analysis</span>
+        <span class="chip">🌫️ Air quality &amp; emissions</span>
+        <span class="chip">🔊 Noise monitoring</span>
+        <span class="chip">💧 Wastewater testing</span>
+        <span class="chip">🎛️ Instrument calibration</span>
+        <span class="chip">🦺 Safety management</span>
+      </div>
       <p class="langs reveal">Languages: <b>English</b> · <b>Sinhala</b></p>
     </div>
   </section>
@@ -467,28 +507,77 @@
   <section id="projects">
     <div class="wrap">
       <div class="reveal">
-        <span class="kicker grad-text">Research projects</span>
+        <span class="kicker grad-text">Research &amp; projects</span>
         <h2>Sustainable materials research</h2>
+        <p class="lead">Turning agricultural waste into useful materials: my university research and industrial training projects.</p>
       </div>
-      <div class="grid3">
-        <div class="card pcard reveal">
-          <div class="picon">🍌</div>
-          <p class="meta">University research</p>
-          <h3>Nano-cellulose from banana pseudo-stem</h3>
-          <p>Extraction and preparation of nano-cellulose from banana pseudo-stem.</p>
+      <div style="margin-top:44px">
+
+        <div class="card acad proj reveal">
+          <div class="acad-head">
+            <div class="picon">🍌</div>
+            <div>
+              <p class="meta">Final-year research project · 2021–2022 · Grade A-</p>
+              <h3 style="font-size:19px;font-weight:600">Extracting cellulose from banana pseudo-stem towards nanocellulose</h3>
+            </div>
+          </div>
+          <p class="desc">Banana pseudo-stem is one of the most widely discarded farm wastes in Sri Lanka. I extracted cellulose from three parts of the stem, then ran acid hydrolysis at different times, temperatures and concentrations to break it down towards nanocellulose. Nanocellulose has possible uses in removing heavy metals from water and in slow-release medicines.</p>
+          <div class="facts">
+            <div class="fact"><b class="grad-text">~87%</b><span>holocellulose (cellulose + hemicellulose)</span></div>
+            <div class="fact"><b class="grad-text">14.75%</b><span>moisture content, close to cotton &amp; flax</span></div>
+            <div class="fact"><b class="grad-text">222.6%</b><span>water absorption capacity</span></div>
+            <div class="fact"><b class="grad-text">3</b><span>stem sections compared</span></div>
+          </div>
+          <h4>Methods &amp; tests</h4>
+          <div class="mods">
+            <span class="mod">Alkaline hydrogen peroxide pretreatment</span>
+            <span class="mod">Chlorination (lignin removal)</span>
+            <span class="mod">Acid hydrolysis</span>
+            <span class="mod">Thermogravimetric analysis (TGA)</span>
+            <span class="mod">Particle size analysis</span>
+          </div>
+          <p class="note"><b style="color:var(--text)">Key finding:</b> the inner layer of the outer leaf sheath gave the best yield for cellulose production. The smallest particles reached about 3 µm, and the work identified the process conditions to optimise next.</p>
         </div>
-        <div class="card pcard reveal">
-          <div class="picon">🌿</div>
-          <p class="meta">Industrial training research</p>
-          <h3>Cellulose fibres from plant residues</h3>
-          <p>Preparation of cellulose fibres from agricultural plant residues.</p>
+
+        <div class="card acad proj reveal">
+          <div class="acad-head">
+            <div class="picon">🌽</div>
+            <div>
+              <p class="meta">Industrial training project · NERDC · 2021</p>
+              <h3 style="font-size:19px;font-weight:600">Alternative roofing sheets &amp; ceiling panels from corn husk fibres</h3>
+            </div>
+          </div>
+          <p class="desc">Part of a research project to develop low-cost building materials from agro-plant residues. I prepared cellulose fibres from corn husk, made roofing sheets and ceiling panels with different mix ratios, and tested them for water impermeability and strength. Tap a photo to enlarge it.</p>
+          <div class="gallery">
+            <button data-cap="Filtering pretreated fibres in the lab"><img src="assets/work/filtering.jpg" alt="Filtering pretreated fibres in the lab" loading="lazy"></button>
+            <button data-cap="Cellulose fibres extracted from corn husk"><img src="assets/work/fibres.jpg" alt="Cellulose fibres extracted from corn husk" loading="lazy"></button>
+            <button data-cap="Spreading the fibre mixture on the mould"><img src="assets/work/mould.jpg" alt="Spreading the fibre mixture on the mould" loading="lazy"></button>
+            <button data-cap="Corrugated roofing sheets being formed"><img src="assets/work/sheets.jpg" alt="Corrugated roofing sheets being formed" loading="lazy"></button>
+          </div>
         </div>
-        <div class="card pcard reveal">
-          <div class="picon">🌽</div>
-          <p class="meta">Industrial training research</p>
-          <h3>Roofing sheets &amp; ceiling panels</h3>
-          <p>Manufacturing roofing sheets and ceiling panels from cellulose fibres extracted from corn husk residues.</p>
+
+        <div class="card acad proj reveal">
+          <div class="acad-head">
+            <div class="picon">🌍</div>
+            <div>
+              <p class="meta">Industrial training · NERDC Energy &amp; Environmental Services</p>
+              <h3 style="font-size:19px;font-weight:600">Environmental monitoring for industry</h3>
+            </div>
+          </div>
+          <p class="desc">Visited factories with the engineering team to measure their environmental impact against national standards, then entered the data and helped prepare reports.</p>
+          <h4>Instruments I used</h4>
+          <div class="mods">
+            <span class="mod">🔊 Noise meter &amp; acoustic calibrator</span>
+            <span class="mod">🌫️ Respirable &amp; fugitive dust samplers</span>
+            <span class="mod">🏭 Flue gas analyser &amp; stack kit</span>
+            <span class="mod">🌡️ WBGT heat stress meter</span>
+            <span class="mod">💡 Lux meter</span>
+            <span class="mod">🌬️ Testo kit (indoor air)</span>
+            <span class="mod">💧 BOD, TSS &amp; TDS tests</span>
+          </div>
         </div>
+
+        <p class="note reveal">Full thesis, research paper and training report are available on request.</p>
       </div>
     </div>
   </section>
@@ -597,6 +686,7 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
 </button>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><figure><img alt=""><p></p></figure></div>
 
 <script>
 (function () {
@@ -736,6 +826,19 @@
   document.querySelectorAll('[data-reveal-phone]').forEach(function (el) {
     el.addEventListener('click', function () { if (document.getElementById('phoneBtn')) showPhone(); });
   });
+
+  // Photo lightbox
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p'), lastBtn;
+  document.querySelectorAll('.gallery button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lastBtn = b; var im = b.querySelector('img');
+      lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = b.dataset.cap;
+      lb.classList.add('open'); lb.tabIndex = -1; lb.focus();
+    });
+  });
+  function closeLb() { lb.classList.remove('open'); if (lastBtn) lastBtn.focus(); }
+  lb.addEventListener('click', closeLb);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
